@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Order Successful - E-Shop</title>
+</head>
+
+<body>
+
+<div style="text-align:center; margin-top:100px;">
+
+    <h1>🎉 Order Placed Successfully!</h1>
+
+    <h2>Thank you, {{ name }}!</h2>
+
+    <p>Your order has been placed successfully.</p>
+
+    <p>Delivery Address:</p>
+
+    <p><strong>{{ address }}</strong></p>
+
+    <h2>Total Amount: ₹{{ total }}</h2>
+
+    <br>
+
+    <a href="{{ url_for('products') }}">
+        <button>🛍️ Continue Shopping</button>
+    </a>
+
+    <a href="{{ url_for('home') }}">
+        <button>🏠 Home</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

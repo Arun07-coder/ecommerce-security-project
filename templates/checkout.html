@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Checkout - E-Shop</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 70%;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('products') }}">Products</a>
+    <a href="{{ url_for('cart') }}">Cart 🛒</a>
+</nav>
+
+<div class="container">
+
+    <h1>💳 Checkout</h1>
+
+    <h2>Order Summary</h2>
+
+    {% for item in cart %}
+
+    <p>
+        {{ item.name }}
+        × {{ item.quantity }}
+        = ₹{{ item.price * item.quantity }}
+    </p>
+
+    {% endfor %}
+
+    <h2>Total: ₹{{ total }}</h2>
+
+    <hr>
+
+    <h2>Delivery Details</h2>
+
+    <form method="POST">
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Address</label>
+        <textarea name="address" rows="4" required></textarea>
+
+        <button type="submit">
+            Place Order 🛍️
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>s
